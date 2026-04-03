@@ -1,0 +1,215 @@
+@import 'tailwindcss';
+
+@variant dark (.dark &);
+
+@theme {
+  --font-sans: 'DM Sans', ui-sans-serif, system-ui, sans-serif;
+  --font-display: 'Outfit', ui-sans-serif, system-ui, sans-serif;
+  --color-surface: oklch(0.99 0.005 280);
+  --color-surface-elevated: oklch(1 0 0);
+  --color-muted: oklch(0.55 0.02 280);
+  --color-border: oklch(0.9 0.01 280);
+  --color-accent: oklch(0.55 0.2 260);
+  --color-accent-muted: oklch(0.92 0.04 260);
+  --color-income: oklch(0.55 0.16 155);
+  --color-expense: oklch(0.55 0.2 25);
+  --shadow-card: 0 1px 2px oklch(0 0 0 / 0.04), 0 4px 24px oklch(0.2 0.02 280 / 0.06);
+}
+
+.dark {
+  --color-surface: oklch(0.17 0.02 280);
+  --color-surface-elevated: oklch(0.22 0.025 280);
+  --color-muted: oklch(0.65 0.02 280);
+  --color-border: oklch(0.32 0.02 280);
+  --color-accent: oklch(0.72 0.14 260);
+  --color-accent-muted: oklch(0.28 0.06 260);
+  --color-income: oklch(0.65 0.14 155);
+  --color-expense: oklch(0.68 0.16 25);
+  --shadow-card: 0 1px 2px oklch(0 0 0 / 0.2), 0 4px 24px oklch(0 0 0 / 0.35);
+}
+
+@layer base {
+  html {
+    @apply scroll-smooth antialiased;
+  }
+  body {
+    @apply m-0 min-h-svh bg-[var(--color-surface)] text-zinc-800 dark:text-zinc-100;
+    font-family: var(--font-sans);
+  }
+}
+
+/* —— Motion (respects prefers-reduced-motion) —— */
+@keyframes motion-fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes motion-fade-down {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes motion-fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes motion-scale-in {
+  from {
+    opacity: 0;
+    transform: scale(0.96) translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+@keyframes motion-shimmer {
+  0% {
+    background-position: 100% 0;
+  }
+  100% {
+    background-position: -100% 0;
+  }
+}
+
+.animate-motion-fade-up {
+  animation: motion-fade-up 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-motion-fade-down {
+  animation: motion-fade-down 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-motion-fade-in {
+  animation: motion-fade-in 0.4s ease-out both;
+}
+
+.animate-motion-table-row {
+  animation: motion-fade-up 0.42s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.tx-dialog[open] {
+  animation: motion-scale-in 0.32s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.tx-dialog::backdrop {
+  background: oklch(0.1 0.02 280 / 0.45);
+  animation: motion-fade-in 0.28s ease-out both;
+}
+
+.tx-sync-shimmer {
+  background: linear-gradient(
+    110deg,
+    transparent 0%,
+    oklch(0.55 0.2 260 / 0.12) 45%,
+    transparent 90%
+  );
+  background-size: 200% 100%;
+  animation: motion-shimmer 1.2s ease-in-out infinite;
+}
+
+/* Scroll-driven reveal */
+.motion-reveal {
+  opacity: 0;
+  transform: translateY(22px);
+  filter: blur(5px);
+  transition:
+    opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.7s cubic-bezier(0.22, 1, 0.36, 1),
+    filter 0.55s ease-out;
+}
+
+.motion-reveal-visible {
+  opacity: 1;
+  transform: translateY(0);
+  filter: blur(0);
+}
+
+@keyframes motion-overlay-breathe {
+  0%,
+  100% {
+    opacity: 0.35;
+  }
+  50% {
+    opacity: 0.55;
+  }
+}
+
+.tx-sync-veil {
+  animation: motion-overlay-breathe 1.4s ease-in-out infinite;
+  pointer-events: none;
+}
+
+@keyframes motion-badge-pop {
+  0% {
+    transform: scale(0.92);
+    opacity: 0.7;
+  }
+  70% {
+    transform: scale(1.04);
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+.tx-type-badge {
+  animation: motion-badge-pop 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-motion-fade-up,
+  .animate-motion-fade-down,
+  .animate-motion-fade-in,
+  .animate-motion-table-row,
+  .tx-dialog[open],
+  .tx-dialog::backdrop {
+    animation: none !important;
+  }
+
+  .tx-sync-shimmer {
+    animation: none !important;
+  }
+
+  .animate-motion-fade-up,
+  .animate-motion-table-row {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
+  .motion-reveal,
+  .motion-reveal-visible {
+    opacity: 1 !important;
+    transform: none !important;
+    filter: none !important;
+    transition: none !important;
+  }
+
+  .tx-sync-veil {
+    animation: none !important;
+    opacity: 0.4 !important;
+  }
+
+  .tx-type-badge {
+    animation: none !important;
+  }
+}

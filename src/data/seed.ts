@@ -1,0 +1,130 @@
+import type { Transaction } from '../types/finance'
+
+const daysAgo = (n: number) => {
+  const d = new Date()
+  d.setDate(d.getDate() - n)
+  return d.toISOString().slice(0, 10)
+}
+
+export const DEMO_TRANSACTIONS: Transaction[] = [
+  {
+    id: '1',
+    date: daysAgo(0),
+    amount: 4200,
+    category: 'Salary',
+    type: 'income',
+    description: 'Monthly payroll',
+  },
+  {
+    id: '2',
+    date: daysAgo(2),
+    amount: 650,
+    category: 'Food',
+    type: 'expense',
+    description: 'Groceries',
+  },
+  {
+    id: '3',
+    date: daysAgo(3),
+    amount: 120,
+    category: 'Transport',
+    type: 'expense',
+    description: 'Transit pass',
+  },
+  {
+    id: '4',
+    date: daysAgo(5),
+    amount: 89.5,
+    category: 'Shopping',
+    type: 'expense',
+    description: 'Household items',
+  },
+  {
+    id: '5',
+    date: daysAgo(7),
+    amount: 180,
+    category: 'Bills',
+    type: 'expense',
+    description: 'Utilities',
+  },
+  {
+    id: '6',
+    date: daysAgo(10),
+    amount: 950,
+    category: 'Freelance',
+    type: 'income',
+    description: 'Design sprint',
+  },
+  {
+    id: '7',
+    date: daysAgo(12),
+    amount: 64,
+    category: 'Entertainment',
+    type: 'expense',
+    description: 'Streaming & cinema',
+  },
+  {
+    id: '8',
+    date: daysAgo(14),
+    amount: 210,
+    category: 'Health',
+    type: 'expense',
+    description: 'Pharmacy',
+  },
+  {
+    id: '9',
+    date: daysAgo(18),
+    amount: 45,
+    category: 'Food',
+    type: 'expense',
+    description: 'Coffee & lunch',
+  },
+  {
+    id: '10',
+    date: daysAgo(22),
+    amount: 3200,
+    category: 'Salary',
+    type: 'income',
+    description: 'Previous month salary',
+  },
+  {
+    id: '11',
+    date: daysAgo(25),
+    amount: 175,
+    category: 'Transport',
+    type: 'expense',
+    description: 'Fuel',
+  },
+  {
+    id: '12',
+    date: daysAgo(28),
+    amount: 499,
+    category: 'Shopping',
+    type: 'expense',
+    description: 'Electronics accessory',
+  },
+  {
+    id: '13',
+    date: daysAgo(32),
+    amount: 72,
+    category: 'Bills',
+    type: 'expense',
+    description: 'Mobile plan',
+  },
+  {
+    id: '14',
+    date: daysAgo(35),
+    amount: 200,
+    category: 'Other',
+    type: 'income',
+    description: 'Cashback rewards',
+  },
+  {
+    id: '15',
+    date: daysAgo(40),
+    amount: 128,
+    category: 'Food',
+    type: 'expense',
+    description: 'Dining out',
+  },
+]
